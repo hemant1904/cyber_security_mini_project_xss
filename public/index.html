@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Stored XSS Vulnerability Demonstration — Attack and Mitigation">
+    <title>XSS Vulnerability Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <canvas id="particles"></canvas>
+
+    <main class="wrapper">
+
+        <!-- ── HEADING ── -->
+        <h1 class="title">
+            <span class="title-icon">&#9763;</span>
+            XSS Vulnerability Demo
+        </h1>
+
+        <!-- ── MAIN CARD ── -->
+        <div class="card main-card" id="main-card">
+
+            <!-- Comment Input -->
+            <form id="comment-form" autocomplete="off">
+                <div class="input-row">
+                    <input 
+                        type="text" 
+                        id="comment-input" 
+                        placeholder="Enter comment" 
+                        required
+                    >
+                    <button type="submit" class="submit-btn" id="submit-btn">Submit</button>
+                </div>
+            </form>
+
+            <!-- Security Toggle -->
+            <div class="toggle-row">
+                <span class="toggle-label" id="toggle-label">🔴 Vulnerable Mode</span>
+                <button class="toggle-switch" id="toggle-switch" aria-label="Toggle security mode">
+                    <span class="toggle-knob" id="toggle-knob"></span>
+                </button>
+            </div>
+
+        </div>
+
+        <!-- ── COMMENTS LIST ── -->
+        <div class="card comments-card" id="comments-card">
+            <h2 class="comments-heading">Comments</h2>
+            <div id="comments-list">
+                <p class="empty">No comments yet.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
